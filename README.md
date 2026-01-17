@@ -11,12 +11,14 @@ docker build -t events:1.0 .
 
 #### Run With Kafka Configured On Localhost
 ```bash
+# This process will automatically stop after 24 hours.
 docker run -it \
   --network host \
   events:1.0 \
     -c "examples/example-config.json" \
-    --start-time "`date +"%Y-%m-%dT%H:%M:%S"`" \
-    --end-time "2022-03-18T17:00:00" --nusers 20000 \
+    --start-time "$(perl -e 'use POSIX qw(strftime); print strftime("%Y-%m-%dT%H:%M:%S", localtime)')" \
+    --end-time "$(perl -e 'use POSIX qw(strftime); print strftime("%Y-%m-%dT%H:%M:%S", localtime(time()+86400))')" \
+    --nusers 20000 \
     --kafkaBrokerList localhost:9092 \
     --continuous
 ```
